@@ -59,7 +59,6 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define Relay1_Pin GPIO_PIN_4
 #define Relay1_GPIO_Port GPIOB
-
    /**USART1 GPIO Configuration
     PA9     ------> USART1_TX
     PA10     ------> USART1_RX
@@ -71,6 +70,7 @@ void Error_Handler(void);
     */
 
   
+
 /* USER CODE BEGIN Private defines */
 extern uint8_t flag_1;
 extern volatile uint8_t client_id;

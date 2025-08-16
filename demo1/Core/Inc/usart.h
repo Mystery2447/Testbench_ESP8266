@@ -36,9 +36,9 @@ extern "C" {
 extern UART_HandleTypeDef huart1;
 
 extern UART_HandleTypeDef huart3;
-
 extern DMA_HandleTypeDef hdma_usart1_tx;
 extern DMA_HandleTypeDef hdma_usart3_rx;
+
 /* USER CODE BEGIN Private defines */
 extern uint8_t buf_rx[50];
 extern uint8_t g_rx_buf[512];

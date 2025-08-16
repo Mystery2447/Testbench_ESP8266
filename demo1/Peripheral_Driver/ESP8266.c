@@ -8,7 +8,7 @@
 
 
 
-#define NETWORK_FLOOR  0       //11为0，8为1
+#define NETWORK_FLOOR  1       //11为0，8为1
 #if NETWORK_FLOOR
 #define NETWORK_NAME "ESP_route"
 #else
@@ -20,7 +20,7 @@
 // #define NETWORK_NAME "ESP_route"
 // #define NTEWORK_NAME "ESP_TEST"
 #define NETWORK_PWD "123456789"
-#define ESP_IP "192.168.8.2"
+#define ESP_IP "192.168.8.8"
 #define ESP_GATEWAY "192.168.8.1"
 #define ESP_NETMASK "255.255.255.0"
 #define CONNECT_IP "192.168.8.1"

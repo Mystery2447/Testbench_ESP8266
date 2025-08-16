@@ -112,18 +112,19 @@ int main(void)
   //HAL_NVIC_SetPriority(USART1_IRQn, 1, 0);
   UART1_IDLE_INIT();
   circle_buf_init(&g_cmd,50,g_buf_cmd);
-  Release_uart_bus();
   HAL_Delay(500);
   if(ESP8266_Client_init()!=0)
   {
-    // printf("ESP8266 init Fail!!!");
+    printf("ESP8266 init Fail!!!");
   }
   else  
   {
-    // printf("ESP8266 init success!!!");
+    printf("ESP8266 init success!!!");
   }
+  Release_uart_bus();
+
   /* USER CODE END 2 */
-  // HAL_GPIO_WritePin(GPIOB,GPIO_PIN_4,GPIO_PIN_SET);
+
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
@@ -148,13 +149,12 @@ void SystemClock_Config(void)
   /** Initializes the RCC Oscillators according to the specified parameters
   * in the RCC_OscInitTypeDef structure.
   */
-  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
-  RCC_OscInitStruct.HSEState = RCC_HSE_ON;
-  RCC_OscInitStruct.HSEPredivValue = RCC_HSE_PREDIV_DIV1;
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+  RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
-  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
-  RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL9;
+  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI_DIV2;
+  RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL16;
   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
   {
     Error_Handler();
@@ -283,7 +283,7 @@ void KL15OFF()
 
   Relay_close_NO();
   HAL_UARTEx_ReceiveToIdle_IT(&huart3,buffer_mcuuart,200);
-  // HAL_UARTEx_ReceiveToIdle_IT(&huart1,buf_rx,50); //?°????ä¸?
+  // HAL_UARTEx_ReceiveToIdle_IT(&huart1,buf_rx,50); //?ï¿½????ï¿½?
 
 
   
